@@ -1,9 +1,9 @@
 /* Product catalog. Prices are for a 250g bag. */
 var PRODUCTS = [
-  {id: 1, name: 'Ethiopia Yirgacheffe', origin: 'Gedeo Zone, Ethiopia', roast: 'Light roast', price: 14.00, color: '#B9824F'},
-  {id: 2, name: 'Colombia Huila', origin: 'Huila, Colombia', roast: 'Medium roast', price: 12.50, color: '#8A5A3A'},
-  {id: 3, name: 'Brazil Santos', origin: 'Minas Gerais, Brazil', roast: 'Medium dark roast', price: 11.00, color: '#6B4226'},
-  {id: 4, name: 'Sumatra Mandheling', origin: 'North Sumatra, Indonesia', roast: 'Dark roast', price: 13.50, color: '#3E2A1D'}
+  {id: 1, name: 'Ethiopia Yirgacheffe', origin: 'Gedeo Zone, Ethiopia', roast: 'Light roast', price: 14.00, color: '#B9824F', photo: '../Products/images/ethiopia-yirgacheffe.jpg'},
+  {id: 2, name: 'Colombia Huila', origin: 'Huila, Colombia', roast: 'Medium roast', price: 12.50, color: '#8A5A3A', photo: '../Products/images/colombia-huila.jpg'},
+  {id: 3, name: 'Brazil Santos', origin: 'Minas Gerais, Brazil', roast: 'Medium dark roast', price: 11.00, color: '#6B4226', photo: '../Products/images/brazil-santos.jpg'},
+  {id: 4, name: 'Sumatra Mandheling', origin: 'North Sumatra, Indonesia', roast: 'Dark roast', price: 13.50, color: '#3E2A1D', photo: '../Products/images/sumatra-mandheling.jpg'}
 ];
 var SIZES = {250: 1, 500: 1.8, 1000: 3.3};
 var GRINDS = ['Whole beans', 'Espresso', 'Moka pot', 'Filter', 'French press'];
@@ -37,11 +37,12 @@ function product(id) { return PRODUCTS.filter(function (p) { return p.id === id;
 function unit(it) { return product(it.id).price * SIZES[it.size]; }
 function $(id) { return document.getElementById(id); }
 
-/* Coffee bag illustration drawn as SVG so no image files are needed */
-function bag(color) {
+/* Real product photo with SVG bag fallback */
+function bag(color, id) {
+  var photos = {1: '../Products/images/ethiopia-yirgacheffe.jpg', 2: '../Products/images/colombia-huila.jpg', 3: '../Products/images/brazil-santos.jpg', 4: '../Products/images/sumatra-mandheling.jpg'};
+  if (id && photos[id]) return photos[id];
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="120" viewBox="0 0 96 120">' +
-    '<path d="M18 22h60l6 92H12z" fill="' + color + '"/>' +
-    '<path d="M18 22h60l-4-14H22z" fill="#2B1A10"/>' +
+    '<path d="M18 22h60l6 92H12z" fill="' + color + '"/><path d="M18 22h60l-4-14H22z" fill="#2B1A10"/>' +
     '<rect x="26" y="46" width="44" height="40" rx="3" fill="#F5E9D6" fill-opacity=".92"/>' +
     '<ellipse cx="48" cy="66" rx="9" ry="12" fill="' + color + '" transform="rotate(25 48 66)"/>' +
     '<path d="M44 56q6 10 8 20" stroke="#F5E9D6" stroke-width="2" fill="none"/></svg>';
@@ -61,7 +62,7 @@ function renderItems() {
       return '<option' + (g === it.grind ? ' selected' : '') + '>' + g + '</option>';
     }).join('');
     return '<article class="item" data-i="' + i + '">' +
-      '<img src="' + bag(p.color) + '" alt="' + p.name + ' bag">' +
+      '<img src="' + bag(p.color, p.id) + '" alt="' + p.name + ' bag">' +
       '<div class="info"><h3>' + p.name + '</h3><div class="origin">' + p.origin + '</div>' +
       '<span class="roast">' + p.roast + '</span>' +
       '<div class="opts"><label>Bag size<select data-k="size">' + sizeOpts + '</select></label>' +
@@ -245,7 +246,7 @@ function renderSuggest() {
   var left = PRODUCTS.filter(function (p) { return inCart.indexOf(p.id) === -1; });
   $('more').hidden = left.length === 0;
   $('suggest').innerHTML = left.map(function (p) {
-    return '<div class="pick"><img src="' + bag(p.color) + '" alt="' + p.name + '"><h3>' + p.name + '</h3>' +
+    return '<div class="pick"><img src="' + bag(p.color, p.id) + '" alt="' + p.name + '"><h3>' + p.name + '</h3>' +
       '<p>' + p.roast + ' · from ' + money(p.price) + '</p><button class="btn" data-add="' + p.id + '">Add to cart</button></div>';
   }).join('');
 }
