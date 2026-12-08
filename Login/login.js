@@ -123,7 +123,7 @@ $('rPass').addEventListener('input', function () {
 
 /* ---------- Where to go after signing in ---------- */
 function goNext() {
-  var next = 'index.html';
+  var next = '../index.html';
   try {
     var q = new URLSearchParams(location.search).get('next');
     if (q && /^[\w./-]+$/.test(q) && q.indexOf('..') !== 0) next = q;

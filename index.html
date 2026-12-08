@@ -17,7 +17,7 @@
     (function () {
       var forcedTheme = new URLSearchParams(window.location.search).get('theme');
       var savedTheme = null;
-      try { savedTheme = localStorage.getItem('coffee-lovers-theme'); } catch (error) { /* Ignore blocked storage. */ }
+      try { savedTheme = localStorage.getItem('theme'); } catch (error) { /* Ignore blocked storage. */ }
       var systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       var theme = (forcedTheme === 'dark' || forcedTheme === 'light')
         ? forcedTheme
@@ -46,10 +46,10 @@
           <li><a class="navbar__link" style="--w:54px" href="#hero">Home</a></li>
           <li><a class="navbar__link" style="--w:63px" href="#services">Services</a></li>
           <li><a class="navbar__link" style="--w:76px" href="#about">About us</a></li>
-          <li><a class="navbar__link" style="--w:89px" href="#contact">Contact us</a></li>
+          <li><a class="navbar__link" style="--w:89px" href="Contact/contact.html">Contact us</a></li>
           <li><a class="navbar__link" style="--w:73px" href="#areas">Location</a></li>
         </ul>
-        <a class="navbar__btn a" style="--x:1122px;--y:54px;--w:99px;--h:42px" href="#cards">Shop Now</a>
+        <a class="navbar__btn a" style="--x:1122px;--y:54px;--w:99px;--h:42px" href="Products/products.html">Shop Now</a>
         <div class="navbar__line a" style="--x:59px;--y:134px;--w:1162px"></div>
       </nav>
 
@@ -75,19 +75,19 @@
 
       <!-- 2b. COFFEE ORIGIN CARDS -->
       <section class="sec sec--cards cards" id="cards" aria-label="Explore coffee origins">
-        <a class="card a" style="--x:75px;--ov:var(--ov-card-1)" href="#areas" aria-label="Explore Brazil coffee">
+        <a class="card a" style="--x:75px;--ov:var(--ov-card-1)" href="Products/products.html" aria-label="Explore Brazil coffee">
           <img src="images/brazil-santos.jpg" alt="Coffee served at a bright Brazilian café" width="254" height="373">
           <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Brazil</span>
         </a>
-        <a class="card a" style="--x:367px;--ov:var(--ov-card-2)" href="#areas" aria-label="Explore Colombia coffee">
+        <a class="card a" style="--x:367px;--ov:var(--ov-card-2)" href="Products/products.html" aria-label="Explore Colombia coffee">
           <img src="images/colombia-huila.jpg" alt="Three freshly prepared coffees, including cappuccino" width="254" height="373">
           <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Colombia</span>
         </a>
-        <a class="card a" style="--x:659px;--ov:var(--ov-card-3)" href="#areas" aria-label="Explore Ethiopia coffee">
+        <a class="card a" style="--x:659px;--ov:var(--ov-card-3)" href="Products/products.html" aria-label="Explore Ethiopia coffee">
           <img src="images/ethiopia-yirgacheffe.jpg" alt="A bag of Ethiopian Yirgacheffe coffee beans" width="254" height="373">
           <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Ethiopia</span>
         </a>
-        <a class="card a" style="--x:951px;--ov:var(--ov-card-4)" href="#areas" aria-label="Explore Sumatra coffee">
+        <a class="card a" style="--x:951px;--ov:var(--ov-card-4)" href="Products/products.html" aria-label="Explore Sumatra coffee">
           <img src="images/sumatra-mandheling.jpg" alt="Coffee beans being roasted in a drum roaster" width="254" height="373">
           <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Sumatra</span>
         </a>
@@ -200,7 +200,7 @@
       <section class="sec sec--cta cta" id="contact" aria-label="Explore our coffee collection">
         <div class="cta__card a" style="--x:112px;--y:118px;--w:1056px;--h:222px"></div>
         <p class="cta__text a" style="--x:168px;--y:168px;--w:506px;--h:66px">Find your next favorite roast. Explore our coffee selection and make your daily coffee moment something special.</p>
-        <a class="cta__btn a" style="--x:775.5px;--y:180px;--w:350px;--h:42px" href="#cards">Explore The Collection</a>
+        <a class="cta__btn a" style="--x:775.5px;--y:180px;--w:350px;--h:42px" href="Products/products.html">Explore The Collection</a>
       </section>
     </main>
 
@@ -210,9 +210,9 @@
       <a class="footer__logo a" style="--x:70px;--y:68px;--w:225px;--h:55px" href="#hero" aria-label="Back to top">COFFEE LOVERS</a>
       <ul class="footer__col">
         <li class="a" style="--x:302px;--y:47px"><i></i></li><li class="a" style="--x:302px;--y:93px"><i></i></li><li class="a" style="--x:302px;--y:139px"><i></i></li>
-        <li class="a" style="--x:321px;--y:38px"><a href="#hero">Home</a></li><li class="a" style="--x:321px;--y:84px"><a href="#cards">Shop</a></li><li class="a" style="--x:321px;--y:130px"><a href="#about">About Us</a></li>
+        <li class="a" style="--x:321px;--y:38px"><a href="#hero">Home</a></li><li class="a" style="--x:321px;--y:84px"><a href="Products/products.html">Shop</a></li><li class="a" style="--x:321px;--y:130px"><a href="#about">About Us</a></li>
         <li class="a" style="--x:465px;--y:47px"><i></i></li><li class="a" style="--x:465px;--y:93px"><i></i></li><li class="a" style="--x:465px;--y:139px"><i></i></li>
-        <li class="a" style="--x:484px;--y:38px"><a href="#contact">Contact Us</a></li><li class="a" style="--x:484px;--y:84px"><a href="#areas">Origins</a></li><li class="a" style="--x:484px;--y:130px"><a href="#faq">FAQs</a></li>
+        <li class="a" style="--x:484px;--y:38px"><a href="Contact/contact.html">Contact Us</a></li><li class="a" style="--x:484px;--y:84px"><a href="#areas">Origins</a></li><li class="a" style="--x:484px;--y:130px"><a href="#faq">FAQs</a></li>
         <li class="a" style="--x:987px;--y:47px"><i></i></li><li class="a" style="--x:987px;--y:93px"><i></i></li><li class="a" style="--x:987px;--y:139px"><i></i></li>
         <li class="a" style="--x:1006px;--y:38px"><a href="mailto:hello@coffeelovers.com">hello@coffeelovers.com</a></li><li class="a" style="--x:1006px;--y:84px">Orders &amp; enquiries</li><li class="a" style="--x:1006px;--y:130px">Sat – Thu · 9 AM – 6 PM</li>
       </ul>
