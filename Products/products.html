@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Beans | Coffee Lovers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../Cart/cart.css">
+<link rel="stylesheet" href="products.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="nav wrap">
+    <a class="logo" href="../index.html" aria-label="Coffee Lovers home"><span>COFFEE</span><small>LOVERS</small></a>
+    <nav class="menu" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../index.html#services">Services</a><a href="../index.html#about">About us</a><a href="../Contact/contact.html">Contact us</a><a href="../index.html#areas">Location</a>
+    </nav>
+    <div class="nav-r">
+      <a id="account" class="acct" href="../Login/login.html">Login</a>
+      <button id="theme" aria-label="Toggle theme">☾</button>
+      <a class="cart-link" href="../Cart/cart.html" aria-label="Cart">Cart <span id="count">0</span></a>
+    </div>
+    <a class="shop-now" href="../Products/products.html">Shop Now</a>
+  </header>
+
+  <section class="banner">
+    <div class="label">Our Beans</div>
+    <h1>Single Origin Coffee, Roasted to Order</h1>
+    <p>Four beans from four farms. Choose your roast, your bag size and your grind. We roast it the day you order.</p>
+  </section>
+
+  <main class="wrap shop">
+    <div class="filters" role="group" aria-label="Filter by roast">
+      <button class="chip on" data-f="all" type="button">All roasts</button>
+      <button class="chip" data-f="Light roast" type="button">Light</button>
+      <button class="chip" data-f="Medium roast" type="button">Medium</button>
+      <button class="chip" data-f="Medium dark roast" type="button">Medium dark</button>
+      <button class="chip" data-f="Dark roast" type="button">Dark</button>
+    </div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <footer>
+    <div class="fg">
+      <a class="logo footer-logo" href="../index.html">COFFEE LOVERS</a>
+      <ul><h4>Pages</h4><li><a href="../index.html">Home</a></li><li><a href="../Products/products.html">Shop</a></li><li><a href="../Contact/contact.html">Contact Us</a></li><li><a href="../Login/login.html">Login or Register</a></li></ul>
+      <ul><h4>Support</h4><li>Delivery</li><li>Returns</li><li>FAQ</li></ul>
+      <ul><h4>Contact</h4><li>+20 100 000 0000</li><li>hello@coffeelovers.com</li></ul>
+    </div>
+    <div class="copy">© 2026 Coffee Lovers. All Rights Reserved.</div>
+  </footer>
+
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="catalog.js"></script>
+<script src="products.js"></script>
+</body>
+</html>

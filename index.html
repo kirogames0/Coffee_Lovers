@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280, initial-scale=1.0">
+  <meta name="description" content="Discover carefully selected coffee beans, freshly roasted for a better cup every day.">
+  <title>Coffee Lovers | Freshly Roasted Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/landing.css">
+
+  <!-- Set the theme before the page is painted. Use ?theme=light or ?theme=dark to compare with Figma. -->
+  <script>
+    (function () {
+      var forcedTheme = new URLSearchParams(window.location.search).get('theme');
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('theme'); } catch (error) { /* Ignore blocked storage. */ }
+      var systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (forcedTheme === 'dark' || forcedTheme === 'light')
+        ? forcedTheme
+        : (savedTheme === 'dark' || savedTheme === 'light')
+          ? savedTheme
+          : (systemPrefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="page" id="page">
+
+    <!-- 1. NAVBAR + HERO -->
+    <header class="sec sec--hero hero" id="hero">
+      <img class="hero__bg" src="images/hero-bg.jpg" alt="Fresh coffee beans being roasted in a traditional coffee roaster" width="1280" height="785">
+      <div class="hero__ov" aria-hidden="true"></div>
+
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="navbar__logo a" style="--x:59px;--y:37px" href="#hero" aria-label="Coffee Lovers home">
+          <span>COFFEE</span><small>LOVERS</small>
+        </a>
+        <ul class="navbar__links a" style="--x:295px;--y:58px;--w:563.26px;--h:26px">
+          <li><a class="navbar__link" style="--w:54px" href="#hero">Home</a></li>
+          <li><a class="navbar__link" style="--w:63px" href="#services">Services</a></li>
+          <li><a class="navbar__link" style="--w:76px" href="#about">About us</a></li>
+          <li><a class="navbar__link" style="--w:89px" href="Contact/contact.html">Contact us</a></li>
+          <li><a class="navbar__link" style="--w:73px" href="#areas">Location</a></li>
+        </ul>
+        <a class="navbar__btn a" style="--x:1122px;--y:54px;--w:99px;--h:42px" href="Products/products.html">Shop Now</a>
+        <div class="navbar__line a" style="--x:59px;--y:134px;--w:1162px"></div>
+      </nav>
+
+      <h1 class="hero__title hd a" style="--x:119px;--y:337px;--w:1042px;--h:52px">Find Your Perfect Roast – Freshness In Every Cup</h1>
+      <p class="hero__sub a" style="--x:159px;--y:398px;--w:961px;--h:39px">Discover Handpicked Coffee Beans That Bring Aroma, Flavor, And Freshness To Every Cup.</p>
+      <a class="hero__chev a" style="--x:629px;--y:728px;--w:23px;--h:23px" href="#about" aria-label="Scroll to about us"><svg><use href="#i-chevron"></use></svg></a>
+    </header>
+
+    <main>
+      <!-- 2a. ABOUT -->
+      <section class="sec sec--about about" id="about" aria-labelledby="about-title">
+        <div class="badge a" style="--x:83px;--y:123px;--w:194px;--h:143.7px" aria-label="Four coffee origins">
+          <i class="badge__frame"></i><i class="badge__cut"></i><i class="badge__gap badge__gap--t"></i><i class="badge__gap badge__gap--b"></i>
+          <b class="badge__num">4</b>
+          <span class="badge__txt">coffee<br>origins</span>
+        </div>
+        <p class="lbl a" style="--x:333px;--y:124px;--w:95px;--h:32px">About Us</p>
+        <h2 class="about__title hd a" id="about-title" style="--x:333px;--y:169px;--w:288px;--h:126px">Crafting Memorable Coffee, One Cup At A Time</h2>
+        <p class="about__text a" style="--x:677px;--y:100px;--w:519px;--h:220px">
+          At Coffee Lovers, we believe great coffee starts long before the first sip. We carefully select beans from distinctive growing regions, roast them with attention to detail, and bring out the character of every origin. From a gentle morning brew to a bold afternoon espresso, our goal is simple: make every cup worth slowing down for.
+        </p>
+      </section>
+
+      <!-- 2b. COFFEE ORIGIN CARDS -->
+      <section class="sec sec--cards cards" id="cards" aria-label="Explore coffee origins">
+        <a class="card a" style="--x:75px;--ov:var(--ov-card-1)" href="Products/products.html" aria-label="Explore Brazil coffee">
+          <img src="images/brazil-santos.jpg" alt="Coffee served at a bright Brazilian café" width="254" height="373">
+          <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Brazil</span>
+        </a>
+        <a class="card a" style="--x:367px;--ov:var(--ov-card-2)" href="Products/products.html" aria-label="Explore Colombia coffee">
+          <img src="images/colombia-huila.jpg" alt="Three freshly prepared coffees, including cappuccino" width="254" height="373">
+          <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Colombia</span>
+        </a>
+        <a class="card a" style="--x:659px;--ov:var(--ov-card-3)" href="Products/products.html" aria-label="Explore Ethiopia coffee">
+          <img src="images/ethiopia-yirgacheffe.jpg" alt="A bag of Ethiopian Yirgacheffe coffee beans" width="254" height="373">
+          <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Ethiopia</span>
+        </a>
+        <a class="card a" style="--x:951px;--ov:var(--ov-card-4)" href="Products/products.html" aria-label="Explore Sumatra coffee">
+          <img src="images/sumatra-mandheling.jpg" alt="Coffee beans being roasted in a drum roaster" width="254" height="373">
+          <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Sumatra</span>
+        </a>
+      </section>
+
+      <!-- 3. SERVICES. The third row is shown in Light Mode, as in the Figma reference. -->
+      <section class="sec sec--services services" id="services" aria-labelledby="services-title">
+        <p class="lbl lbl--sm a" style="--x:80px;--y:120.29px;--w:117px;--h:28px">Our Services</p>
+        <h2 class="svc__title hd a" id="services-title" style="--x:80px;--y:166px;--w:265px;--h:74px">Quality Coffee, From Bean To Cup</h2>
+
+        <div class="svc__row a" style="--x:357px;--y:112px;--w:846px;--h:137px;--g:6px">
+          <article class="svc"><svg class="svc__ico"><use href="#i-roast"></use></svg><h3 class="svc__name hd">Roasting</h3><p class="svc__desc">Small-batch roasting brings out the natural aroma and character of every bean.</p></article>
+          <article class="svc"><svg class="svc__ico"><use href="#i-delivery"></use></svg><h3 class="svc__name hd">Delivery</h3><p class="svc__desc">Carefully packed coffee is delivered straight to your door, ready to enjoy.</p></article>
+          <article class="svc"><svg class="svc__ico"><use href="#i-repeat"></use></svg><h3 class="svc__name hd">Subscriptions</h3><p class="svc__desc">Keep your favorite roast close with a coffee plan that suits your routine.</p></article>
+        </div>
+
+        <div class="svc__row a" style="--x:70px;--y:339px;--w:1139px;--h:137px;--g:9px">
+          <article class="svc"><svg class="svc__ico"><use href="#i-gift"></use></svg><h3 class="svc__name hd">Gifting</h3><p class="svc__desc">Thoughtful coffee gifts for celebrations, thank-yous, and everyday moments.</p></article>
+          <article class="svc"><svg class="svc__ico"><use href="#i-cup"></use></svg><h3 class="svc__name hd">Tasting</h3><p class="svc__desc">Discover flavor notes and find the roast that matches your personal taste.</p></article>
+          <article class="svc"><svg class="svc__ico"><use href="#i-filter"></use></svg><h3 class="svc__name hd">Brewing</h3><p class="svc__desc">Choose beans that work beautifully with espresso, filter, or French press.</p></article>
+          <article class="svc"><svg class="svc__ico"><use href="#i-bag"></use></svg><h3 class="svc__name hd">Coffee Packs</h3><p class="svc__desc">Explore carefully packed coffee selections for home and the office.</p></article>
+        </div>
+
+        <div class="svc__row svc__row--light a" style="--x:70px;--y:585px;--w:1139px;--h:137px;--g:9px">
+          <article class="svc"><svg class="svc__ico"><use href="#i-guide"></use></svg><h3 class="svc__name hd">Brew Guides</h3><p class="svc__desc">Simple tips help you get a balanced, delicious cup from your coffee.</p></article>
+          <article class="svc"><svg class="svc__ico"><use href="#i-origin"></use></svg><h3 class="svc__name hd">Origin Notes</h3><p class="svc__desc">Learn where your beans grow and what makes each region distinctive.</p></article>
+          <article class="svc"><svg class="svc__ico"><use href="#i-support"></use></svg><h3 class="svc__name hd">Support</h3><p class="svc__desc">Our team is here to help with coffee choices, orders, and delivery questions.</p></article>
+          <article class="svc"><svg class="svc__ico"><use href="#i-blend"></use></svg><h3 class="svc__name hd">Blends</h3><p class="svc__desc">Find balanced blends created for a smooth and satisfying daily cup.</p></article>
+        </div>
+      </section>
+
+      <!-- 4. FAQ -->
+      <section class="sec sec--faq faq" id="faq" aria-labelledby="faq-title">
+        <img class="faq__image a" style="--x:70px;--y:133px;--w:471px;--h:438px" src="images/faq-image.jpg" alt="Friends sharing freshly made coffee" width="471" height="438">
+        <p class="lbl a" style="--x:590px;--y:133px;--w:162px;--h:32px">Why Choose Us</p>
+        <h2 class="faq__title hd a" id="faq-title" style="--x:590px;--y:182px;--w:622px;--h:32px">Freshness, Quality, And Flavor In Every Cup</h2>
+        <div class="faq__list a" style="--x:588px;--y:238px;--w:622px">
+          <div class="faq__row">
+            <button class="faq__q" type="button" aria-expanded="false"><span>How fresh is the coffee?</span><svg><use href="#i-chevron"></use></svg></button>
+            <p class="faq__a">We focus on fresh roasting and careful packaging to help preserve the aroma and flavor of every batch.</p>
+          </div>
+          <div class="faq__row">
+            <button class="faq__q" type="button" aria-expanded="false"><span>Can I choose whole beans or ground coffee?</span><svg><use href="#i-chevron"></use></svg></button>
+            <p class="faq__a">Choose whole beans or select a grind that suits your brewing method when placing an order.</p>
+          </div>
+          <div class="faq__row">
+            <button class="faq__q" type="button" aria-expanded="false"><span>Which coffee is right for my brew method?</span><svg><use href="#i-chevron"></use></svg></button>
+            <p class="faq__a">Each origin has its own character. Our team can help you choose beans for espresso, filter, or French press.</p>
+          </div>
+          <div class="faq__row is-open">
+            <button class="faq__q" type="button" aria-expanded="true"><span>How can I place an order?</span><svg><use href="#i-chevron"></use></svg></button>
+            <p class="faq__a">Explore the coffee collection, choose your favorite beans, and continue to the Products page to complete your order.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TESTIMONIALS -->
+      <section class="sec sec--testimonials testimonials" id="testimonials" aria-labelledby="testimonials-title">
+        <p class="lbl a" style="--x:80px;--y:112px;--w:131px;--h:32px">Testimonials</p>
+        <h2 class="hd t__title a" id="testimonials-title" style="--x:80px;--y:161px;--w:302px;--h:32px">What Coffee Lovers Say</h2>
+        <button class="t__arrow t__arrow--prev a" style="--x:1115px;--y:151px;--w:35px;--h:35px" type="button" aria-label="Previous testimonials"><svg><use href="#i-arrow"></use></svg></button>
+        <button class="t__arrow t__arrow--r t__arrow--next a" style="--x:1165px;--y:151px;--w:35px;--h:35px" type="button" aria-label="Next testimonials"><svg><use href="#i-arrow"></use></svg></button>
+
+        <article class="tcard a" style="--x:80px;--y:217px;--b:var(--avatar-border-1)" aria-live="polite">
+          <img class="tcard__tex" src="images/card-texture.png" alt="" aria-hidden="true">
+          <img class="tcard__av a" style="--w:74.22px;--h:74.22px" src="images/avatar-1.jpg" alt="" width="74" height="74">
+          <h3 class="tcard__name a" style="--x:118.76px;--y:27.83px">Stephen</h3>
+          <p class="tcard__meta a" style="--x:118.76px;--y:63.25px"><span>Coffee Lover</span><b>Sample review</b></p>
+          <p class="tcard__stars a" style="--x:118.76px;--y:98.67px" aria-label="5 out of 5 stars"><svg><use href="#i-star"></use></svg><svg><use href="#i-star"></use></svg><svg><use href="#i-star"></use></svg><svg><use href="#i-star"></use></svg><svg><use href="#i-star"></use></svg></p>
+          <span class="tcard__ago a" style="--x:205.97px;--y:94px">Customer feedback</span>
+          <p class="tcard__txt a" style="--x:119px;--y:138px;--w:384.09px">The beans arrived fresh, the aroma was incredible, and the flavor was beautifully balanced.</p>
+          <i class="tcard__g a" aria-hidden="true"><svg><use href="#i-google"></use></svg></i>
+        </article>
+
+        <article class="tcard tcard--2 a" style="--x:658px;--y:217px;--b:var(--avatar-border-2)" aria-live="polite">
+          <img class="tcard__tex" src="images/card-texture.png" alt="" aria-hidden="true">
+          <img class="tcard__av tcard__av--2 a" style="--w:74.22px;--h:75px" src="images/avatar-2.jpg" alt="" width="74" height="75">
+          <h3 class="tcard__name a" style="--x:118.76px;--y:27.83px">Robert</h3>
+          <p class="tcard__meta a" style="--x:118.76px;--y:63.25px"><span>Coffee Lover</span><b>Sample review</b></p>
+          <p class="tcard__stars a" style="--x:118.76px;--y:98.67px" aria-label="5 out of 5 stars"><svg><use href="#i-star"></use></svg><svg><use href="#i-star"></use></svg><svg><use href="#i-star"></use></svg><svg><use href="#i-star"></use></svg><svg><use href="#i-star"></use></svg></p>
+          <span class="tcard__ago a" style="--x:205.97px;--y:94px">Customer feedback</span>
+          <p class="tcard__txt a" style="--x:119px;--y:136px;--w:384.09px">The care in the roast and the thoughtful selection made every cup feel special.</p>
+          <i class="tcard__g a" aria-hidden="true"><svg><use href="#i-google"></use></svg></i>
+        </article>
+        <div class="dots a" style="--x:589.5px;--y:488px" role="group" aria-label="Choose testimonial page">
+          <button class="dot" type="button" aria-label="Testimonial page 1"></button>
+          <button class="dot" type="button" aria-label="Testimonial page 2"></button>
+          <button class="dot dot--on" type="button" aria-label="Testimonial page 3" aria-current="true"></button>
+          <button class="dot" type="button" aria-label="Testimonial page 4"></button>
+        </div>
+      </section>
+
+      <!-- 6a. COFFEE ORIGINS -->
+      <section class="sec sec--areas areas" id="areas" aria-labelledby="areas-title">
+        <p class="lbl a" style="--x:80px;--y:80px;--w:143px;--h:32px">Our Origins</p>
+        <h2 class="hd areas__title a" id="areas-title" style="--x:80px;--y:129px;--w:452px;--h:32px">Explore Our Coffee Origins</h2>
+        <p class="areas__text a" style="--x:80px;--y:181px;--w:1120px;--h:54px">Every origin brings a different character to the cup. Explore carefully selected coffees and discover the aromas, flavors, and stories behind each region.</p>
+        <div class="areas__gallery a" style="--x:-344px;--y:354px;--w:2180px;--h:545px">
+          <i class="areas__line a" style="--x:411px;--y:379px;--w:1133px"></i>
+          <img class="areas__img a" style="--x:1517px;--y:63px;--w:663px;--h:467px" src="images/colombia-huila.jpg" alt="Coffee being prepared in a café" width="663" height="467">
+          <img class="areas__main-img a" style="--x:742px;--y:0;--w:663px;--h:467px" src="images/brazil-santos.jpg" alt="A coffee table scene representing Brazil" width="663" height="467">
+          <p class="hd areas__big a" style="--x:591px;--y:107px;--w:262px;--h:67px">Brazil</p>
+          <img class="areas__img a" style="--x:0;--y:228px;--w:451px;--h:317px" src="images/sumatra-mandheling.jpg" alt="Coffee beans roasting in a drum roaster" width="451" height="317">
+          <i class="areas__dash a" style="--x:648px;--y:375px;--w:29px;--h:7px"></i>
+          <p class="hd areas__small a" style="--x:470px;--y:447px;--w:159px;--h:63px">Find<br>Your Origin</p>
+        </div>
+      </section>
+
+      <!-- 6b. CALL TO ACTION -->
+      <section class="sec sec--cta cta" id="contact" aria-label="Explore our coffee collection">
+        <div class="cta__card a" style="--x:112px;--y:118px;--w:1056px;--h:222px"></div>
+        <p class="cta__text a" style="--x:168px;--y:168px;--w:506px;--h:66px">Find your next favorite roast. Explore our coffee selection and make your daily coffee moment something special.</p>
+        <a class="cta__btn a" style="--x:775.5px;--y:180px;--w:350px;--h:42px" href="Products/products.html">Explore The Collection</a>
+      </section>
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="sec sec--footer footer" id="footer">
+      <div class="footer__bar" aria-hidden="true"></div>
+      <a class="footer__logo a" style="--x:70px;--y:68px;--w:225px;--h:55px" href="#hero" aria-label="Back to top">COFFEE LOVERS</a>
+      <ul class="footer__col">
+        <li class="a" style="--x:302px;--y:47px"><i></i></li><li class="a" style="--x:302px;--y:93px"><i></i></li><li class="a" style="--x:302px;--y:139px"><i></i></li>
+        <li class="a" style="--x:321px;--y:38px"><a href="#hero">Home</a></li><li class="a" style="--x:321px;--y:84px"><a href="Products/products.html">Shop</a></li><li class="a" style="--x:321px;--y:130px"><a href="#about">About Us</a></li>
+        <li class="a" style="--x:465px;--y:47px"><i></i></li><li class="a" style="--x:465px;--y:93px"><i></i></li><li class="a" style="--x:465px;--y:139px"><i></i></li>
+        <li class="a" style="--x:484px;--y:38px"><a href="Contact/contact.html">Contact Us</a></li><li class="a" style="--x:484px;--y:84px"><a href="#areas">Origins</a></li><li class="a" style="--x:484px;--y:130px"><a href="#faq">FAQs</a></li>
+        <li class="a" style="--x:987px;--y:47px"><i></i></li><li class="a" style="--x:987px;--y:93px"><i></i></li><li class="a" style="--x:987px;--y:139px"><i></i></li>
+        <li class="a" style="--x:1006px;--y:38px"><a href="mailto:hello@coffeelovers.com">hello@coffeelovers.com</a></li><li class="a" style="--x:1006px;--y:84px">Orders &amp; enquiries</li><li class="a" style="--x:1006px;--y:130px">Sat – Thu · 9 AM – 6 PM</li>
+      </ul>
+      <p class="footer__info a" style="--x:673px;--y:38px"><b>Contact Info</b></p>
+      <p class="footer__info a" style="--x:693px;--y:84px"><a href="tel:+201000000000">+20 100 000 0000</a></p>
+      <svg class="footer__ico a" style="--x:670px;--y:87px;--w:16px;--h:16px" aria-hidden="true"><use href="#i-phone"></use></svg>
+      <p class="footer__info a" style="--x:693px;--y:130px">Online Coffee Store</p>
+      <svg class="footer__ico a" style="--x:673.5px;--y:134px;--w:9px;--h:12px" aria-hidden="true"><use href="#i-pin"></use></svg>
+      <p class="footer__copy a" style="--x:70px;--y:220px">© 2026 Coffee Lovers. All Rights Reserved.</p>
+      <a class="footer__soc a" style="--x:1082.6px;--y:212px" href="#footer" aria-label="LinkedIn"><svg style="--w:17px;--h:17px"><use href="#i-linkedin"></use></svg></a>
+      <a class="footer__soc a" style="--x:1130.9px;--y:212px" href="#footer" aria-label="Instagram"><svg style="--w:21px;--h:21px"><use href="#i-instagram"></use></svg></a>
+      <a class="footer__soc a" style="--x:1179.3px;--y:212px" href="#footer" aria-label="Facebook"><svg class="fb" style="--w:11px;--h:21px"><use href="#i-fb"></use></svg></a>
+    </footer>
+  </div>
+</body>
+</html>

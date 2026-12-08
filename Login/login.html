@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login or Register | Coffee Lovers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../Cart/cart.css">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="nav wrap">
+    <a class="logo" href="../index.html" aria-label="Coffee Lovers home"><span>COFFEE</span><small>LOVERS</small></a>
+    <nav class="menu" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../index.html#services">Services</a><a href="../index.html#about">About us</a><a href="../Contact/contact.html">Contact us</a><a href="../index.html#areas">Location</a>
+    </nav>
+    <div class="nav-r">
+      <a id="account" class="acct" href="../Login/login.html">Login</a>
+      <button id="theme" aria-label="Toggle theme">☾</button>
+      <a class="cart-link" href="../Cart/cart.html" aria-label="Cart">Cart <span id="count">0</span></a>
+    </div>
+    <a class="shop-now" href="../Products/products.html">Shop Now</a>
+  </header>
+
+  <section class="banner">
+    <div class="label" id="bannerLabel">Welcome back</div>
+    <h1 id="bannerTitle">Sign in to your account</h1>
+    <p id="bannerText">Track your orders, save your favourite roast and check out faster.</p>
+  </section>
+
+  <main class="wrap auth">
+    <div class="acard">
+
+      <!-- Shown only when the user is already signed in -->
+      <div id="signed" class="signed" hidden>
+        <h2>You are signed in</h2>
+        <p>Hello <strong id="signedName"></strong>, you are signed in as <span id="signedEmail"></span>.</p>
+        <div class="row">
+          <a class="btn" href="../Products/products.html">Shop beans</a>
+          <button class="btn ghost" id="logout" type="button">Log out</button>
+        </div>
+      </div>
+
+      <div id="forms">
+        <div class="tabs" role="tablist" aria-label="Account">
+          <button class="tab on" id="tab-login" role="tab" aria-selected="true" aria-controls="loginForm" data-tab="login" type="button">Login</button>
+          <button class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="regForm" data-tab="register" type="button">Register</button>
+        </div>
+
+        <!-- LOGIN -->
+        <form id="loginForm" novalidate aria-labelledby="tab-login">
+          <div class="field">
+            <label for="lEmail">Email</label>
+            <input id="lEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            <small class="err" id="lEmailErr"></small>
+          </div>
+          <div class="field">
+            <label for="lPass">Password</label>
+            <div class="pw">
+              <input id="lPass" name="password" type="password" autocomplete="current-password" placeholder="Your password">
+              <button class="eye" type="button" data-eye="lPass" aria-label="Show password">Show</button>
+            </div>
+            <small class="err" id="lPassErr"></small>
+          </div>
+          <div class="between">
+            <label class="check"><input type="checkbox" id="remember" checked> Keep me signed in</label>
+            <a href="#" id="forgot" class="link">Forgot password?</a>
+          </div>
+          <small class="err form-err" id="lFormErr" role="alert"></small>
+          <button class="btn full" type="submit">Login</button>
+          <p class="switch">New to Coffee Lovers? <a href="#register" class="link" data-go="register">Create an account</a></p>
+        </form>
+
+        <!-- REGISTER -->
+        <form id="regForm" novalidate hidden aria-labelledby="tab-register">
+          <div class="field">
+            <label for="rName">Full name</label>
+            <input id="rName" name="name" type="text" autocomplete="name" placeholder="Your name">
+            <small class="err" id="rNameErr"></small>
+          </div>
+          <div class="field">
+            <label for="rEmail">Email</label>
+            <input id="rEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            <small class="err" id="rEmailErr"></small>
+          </div>
+          <div class="field">
+            <label for="rPass">Password</label>
+            <div class="pw">
+              <input id="rPass" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+              <button class="eye" type="button" data-eye="rPass" aria-label="Show password">Show</button>
+            </div>
+            <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <small class="hint" id="rStrength">Use 8+ characters with letters and numbers.</small>
+            <small class="err" id="rPassErr"></small>
+          </div>
+          <div class="field">
+            <label for="rPass2">Confirm password</label>
+            <div class="pw">
+              <input id="rPass2" name="password2" type="password" autocomplete="new-password" placeholder="Repeat your password">
+              <button class="eye" type="button" data-eye="rPass2" aria-label="Show password">Show</button>
+            </div>
+            <small class="err" id="rPass2Err"></small>
+          </div>
+          <label class="check terms"><input type="checkbox" id="terms"> I agree to the terms and privacy policy</label>
+          <small class="err" id="termsErr"></small>
+          <small class="err form-err" id="rFormErr" role="alert"></small>
+          <button class="btn full" type="submit">Create account</button>
+          <p class="switch">Already have an account? <a href="#login" class="link" data-go="login">Login</a></p>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="fg">
+      <a class="logo footer-logo" href="../index.html">COFFEE LOVERS</a>
+      <ul><h4>Pages</h4><li><a href="../index.html">Home</a></li><li><a href="../Products/products.html">Products</a></li><li><a href="../Contact/contact.html">Contact Us</a></li><li><a href="../Login/login.html">Login or Register</a></li></ul>
+      <ul><h4>Support</h4><li>Delivery</li><li>Returns</li><li>FAQ</li></ul>
+      <ul><h4>Contact</h4><li>+20 100 000 0000</li><li>hello@coffeelovers.com</li></ul>
+    </div>
+    <div class="copy">© 2026 Coffee Lovers. All Rights Reserved.</div>
+  </footer>
+
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* Product page. Loads after cart.css and reuses its colors, fonts and components. */
+.shop{padding-top:40px;padding-bottom:90px}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip{background:transparent;color:var(--text);border:1px solid var(--line);padding:8px 18px;font:inherit;font-size:13px;cursor:pointer;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.chip.on{background:var(--roast);border-color:var(--roast);color:#fff}
+.chip:focus-visible,.pcard select:focus-visible,.pcard .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.pcard{display:grid;grid-template-columns:240px 1fr;background:var(--card);border-top:3px solid var(--gold);animation:fade .35s}
+
+/* Product photos use the same files shown on the landing page. */
+.photo{position:relative;background:var(--roast);min-height:300px;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.pcard:hover .photo img{transform:scale(1.04)}
+.photo img.fallback{object-fit:contain;padding:36px}
+.tag{position:absolute;left:0;bottom:14px;background:var(--gold);color:#1A1A1A;font-size:11px;font-weight:600;padding:3px 12px}
+
+.pbody{padding:24px;display:flex;flex-direction:column}
+.pbody h3{font-size:22px}
+.pbody .origin{margin-bottom:12px}
+.desc{color:var(--muted);font-size:13px;margin-bottom:14px}
+.notes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.notes span{font-size:11px;padding:2px 10px;background:var(--bg);border:1px solid var(--line)}
+
+/* Roast level, five beans */
+.level{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:18px}
+.level i{width:7px;height:10px;border-radius:50%;background:var(--line);transform:rotate(30deg)}
+.level i.on{background:var(--gold)}
+
+.buy{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.buy label{font-size:11px;color:var(--muted);display:grid;gap:3px}
+.buy .foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.pprice{font-family:var(--head);font-size:24px}
+.pprice small{display:block;font:11px var(--body);color:var(--muted)}
+.pcard .btn{background:var(--gold);color:#1A1A1A;font-weight:600;padding:11px 20px}
+
+@media(max-width:1000px){
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .pcard{grid-template-columns:1fr}
+  .photo{min-height:220px}
+}
+@media(prefers-reduced-motion:reduce){
+  .photo img,.pcard,.steam i{transition:none;animation:none}
+}
