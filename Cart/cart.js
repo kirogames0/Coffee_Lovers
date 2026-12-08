@@ -1,9 +1,9 @@
 /* Product catalog. Prices are for a 250g bag. */
 var PRODUCTS = [
-  {id: 1, name: 'Ethiopia Yirgacheffe', origin: 'Gedeo Zone, Ethiopia', roast: 'Light roast', price: 14.00, color: '#B9824F', photo: '../Products/images/ethiopia-yirgacheffe.jpg'},
-  {id: 2, name: 'Colombia Huila', origin: 'Huila, Colombia', roast: 'Medium roast', price: 12.50, color: '#8A5A3A', photo: '../Products/images/colombia-huila.jpg'},
-  {id: 3, name: 'Brazil Santos', origin: 'Minas Gerais, Brazil', roast: 'Medium dark roast', price: 11.00, color: '#6B4226', photo: '../Products/images/brazil-santos.jpg'},
-  {id: 4, name: 'Sumatra Mandheling', origin: 'North Sumatra, Indonesia', roast: 'Dark roast', price: 13.50, color: '#3E2A1D', photo: '../Products/images/sumatra-mandheling.jpg'}
+  {id: 1, name: 'Ethiopia Yirgacheffe', origin: 'Gedeo Zone, Ethiopia', roast: 'Light roast', price: 14.00, color: '#B9824F'},
+  {id: 2, name: 'Colombia Huila', origin: 'Huila, Colombia', roast: 'Medium roast', price: 12.50, color: '#8A5A3A'},
+  {id: 3, name: 'Brazil Santos', origin: 'Minas Gerais, Brazil', roast: 'Medium dark roast', price: 11.00, color: '#6B4226'},
+  {id: 4, name: 'Sumatra Mandheling', origin: 'North Sumatra, Indonesia', roast: 'Dark roast', price: 13.50, color: '#3E2A1D'}
 ];
 var SIZES = {250: 1, 500: 1.8, 1000: 3.3};
 var GRINDS = ['Whole beans', 'Espresso', 'Moka pot', 'Filter', 'French press'];
@@ -37,12 +37,11 @@ function product(id) { return PRODUCTS.filter(function (p) { return p.id === id;
 function unit(it) { return product(it.id).price * SIZES[it.size]; }
 function $(id) { return document.getElementById(id); }
 
-/* Real product photo with SVG bag fallback */
-function bag(color, id) {
-  var photos = {1: '../Products/images/ethiopia-yirgacheffe.jpg', 2: '../Products/images/colombia-huila.jpg', 3: '../Products/images/brazil-santos.jpg', 4: '../Products/images/sumatra-mandheling.jpg'};
-  if (id && photos[id]) return photos[id];
+/* Coffee bag illustration drawn as SVG so no image files are needed */
+function bag(color) {
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="120" viewBox="0 0 96 120">' +
-    '<path d="M18 22h60l6 92H12z" fill="' + color + '"/><path d="M18 22h60l-4-14H22z" fill="#2B1A10"/>' +
+    '<path d="M18 22h60l6 92H12z" fill="' + color + '"/>' +
+    '<path d="M18 22h60l-4-14H22z" fill="#2B1A10"/>' +
     '<rect x="26" y="46" width="44" height="40" rx="3" fill="#F5E9D6" fill-opacity=".92"/>' +
     '<ellipse cx="48" cy="66" rx="9" ry="12" fill="' + color + '" transform="rotate(25 48 66)"/>' +
     '<path d="M44 56q6 10 8 20" stroke="#F5E9D6" stroke-width="2" fill="none"/></svg>';
@@ -62,7 +61,7 @@ function renderItems() {
       return '<option' + (g === it.grind ? ' selected' : '') + '>' + g + '</option>';
     }).join('');
     return '<article class="item" data-i="' + i + '">' +
-      '<img src="' + bag(p.color, p.id) + '" alt="' + p.name + ' bag">' +
+      '<img src="' + bag(p.color) + '" alt="' + p.name + ' bag">' +
       '<div class="info"><h3>' + p.name + '</h3><div class="origin">' + p.origin + '</div>' +
       '<span class="roast">' + p.roast + '</span>' +
       '<div class="opts"><label>Bag size<select data-k="size">' + sizeOpts + '</select></label>' +
@@ -199,15 +198,66 @@ form.addEventListener('change', function (e) {
   if (e.target.name === 'pay') {
     state.pay = e.target.value;
     $('cardBox').hidden = state.pay !== 'card';
+    if (state.pay !== 'card') ['cardnum', 'exp', 'cvc'].forEach(function (n) { showError(form.elements[n], ''); });
     render();
   }
 });
+
+/* Rules for every field. Each rule returns a warning message, or an empty text when the value is fine. */
+function expiryError(v) {
+  if (!/^\d{2}\/\d{2}$/.test(v)) return 'Enter the expiry date as MM/YY.';
+  var m = +v.slice(0, 2), y = 2000 + (+v.slice(3)), now = new Date();
+  var cy = now.getFullYear(), cm = now.getMonth() + 1;
+  if (m < 1 || m > 12) return 'The month must be between 01 and 12.';
+  if (y > cy + 20) return 'Please check the year. It is too far ahead.';
+  if (y < cy || (y === cy && m < cm)) return 'This card has expired.';
+  return '';
+}
+var RULES = {
+  name: function (v) { return v.length >= 2 ? '' : 'Please enter your full name.'; },
+  phone: function (v) { var d = v.replace(/\D/g, '').length; return (d >= 8 && d <= 15) ? '' : 'Enter a valid phone number.'; },
+  email: function (v) { return /^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter a valid email address.'; },
+  address: function (v) { return v.length >= 5 ? '' : 'Please enter your street address.'; },
+  city: function (v) { return v.length >= 2 ? '' : 'Please enter your city.'; },
+  zip: function (v) { return v.length >= 3 ? '' : 'Please enter your postal code.'; },
+  cardnum: function (v) { return v.replace(/\s/g, '').length === 16 ? '' : 'The card number must be 16 digits.'; },
+  exp: expiryError,
+  cvc: function (v) { return /^\d{3}$/.test(v) ? '' : 'The CVC must be exactly 3 digits.'; }
+};
+
+/* A small warning line sits under each field */
+function showError(f, msg) {
+  f.classList.toggle('bad', !!msg);
+  f.parentNode.querySelector('.err').textContent = msg;
+}
+function check(n) {
+  var f = form.elements[n], msg = RULES[n](f.value.trim());
+  showError(f, msg);
+  return !msg;
+}
+Object.keys(RULES).forEach(function (n) {
+  var f = form.elements[n], s = document.createElement('small');
+  s.className = 'err'; s.setAttribute('role', 'alert');
+  f.parentNode.appendChild(s);
+  f.addEventListener('blur', function () { if (f.value.trim() !== '' || f.classList.contains('bad')) check(n); });
+  f.addEventListener('input', function () { if (f.classList.contains('bad')) check(n); });
+});
+
+/* Typing limits: card number digits only, expiry with a valid first digit, CVC three digits only */
 form.elements.cardnum.addEventListener('input', function () {
   this.value = this.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim();
 });
 form.elements.exp.addEventListener('input', function () {
   var d = this.value.replace(/\D/g, '').slice(0, 4);
+  if (d.length === 1 && d > '1') d = '0' + d;
   this.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+  if (this.value.length === 5) check('exp');
+});
+form.elements.cvc.addEventListener('input', function () {
+  this.value = this.value.replace(/\D/g, '').slice(0, 3);
+});
+form.elements.phone.addEventListener('input', function () {
+  this.value = this.value.replace(/[^\d+\s()\-]/g, '');
 });
 
 /* Validate, confirm the order and reset */
@@ -215,19 +265,17 @@ form.addEventListener('submit', function (e) {
   e.preventDefault();
   var msg = $('formMsg');
   if (!state.items.length) { toast('Your cart is empty'); return; }
-  var ok = true, fields = ['name', 'phone', 'email', 'address', 'city', 'zip'];
+  var fields = ['name', 'phone', 'email', 'address', 'city', 'zip'];
   if (state.pay === 'card') fields = fields.concat(['cardnum', 'exp', 'cvc']);
+  var firstBad = null;
   fields.forEach(function (n) {
-    var f = form.elements[n], v = f.value.trim(), good = v !== '';
-    if (n === 'email') good = /^\S+@\S+\.\S+$/.test(v);
-    if (n === 'phone') good = v.replace(/\D/g, '').length >= 8;
-    if (n === 'cardnum') good = v.replace(/\s/g, '').length === 16;
-    if (n === 'exp') good = /^(0[1-9]|1[0-2])\/\d{2}$/.test(v);
-    if (n === 'cvc') good = /^\d{3,4}$/.test(v);
-    f.classList.toggle('bad', !good);
-    if (!good) ok = false;
+    if (!check(n) && !firstBad) firstBad = form.elements[n];
   });
-  if (!ok) { msg.textContent = 'Please fix the highlighted fields.'; msg.className = 'msg bad'; return; }
+  if (firstBad) {
+    msg.textContent = 'Please fix the highlighted fields.'; msg.className = 'msg bad';
+    firstBad.focus();
+    return;
+  }
   if (!state.pay) { msg.textContent = 'Please choose how you would like to pay.'; msg.className = 'msg bad'; return; }
   msg.textContent = '';
   var t = totals(), ref = 'CL' + Math.floor(100000 + Math.random() * 900000);
@@ -237,6 +285,7 @@ form.addEventListener('submit', function (e) {
   $('done').hidden = false;
   state.items = []; state.promo = null; state.delivery = 'standard'; state.pay = null;
   form.reset(); $('cardBox').hidden = true; $('promo').value = ''; $('promoMsg').textContent = '';
+  Object.keys(RULES).forEach(function (n) { showError(form.elements[n], ''); });
   render();
 });
 
@@ -246,7 +295,7 @@ function renderSuggest() {
   var left = PRODUCTS.filter(function (p) { return inCart.indexOf(p.id) === -1; });
   $('more').hidden = left.length === 0;
   $('suggest').innerHTML = left.map(function (p) {
-    return '<div class="pick"><img src="' + bag(p.color, p.id) + '" alt="' + p.name + '"><h3>' + p.name + '</h3>' +
+    return '<div class="pick"><img src="' + bag(p.color) + '" alt="' + p.name + '"><h3>' + p.name + '</h3>' +
       '<p>' + p.roast + ' · from ' + money(p.price) + '</p><button class="btn" data-add="' + p.id + '">Add to cart</button></div>';
   }).join('');
 }
