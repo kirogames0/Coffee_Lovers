@@ -13,7 +13,7 @@
     var cleanTheme = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', cleanTheme);
     if (savePreference) {
-      try { localStorage.setItem('coffee-lovers-theme', cleanTheme); } catch (error) { /* Storage can be unavailable in private browsing. */ }
+      try { localStorage.setItem('theme', cleanTheme); } catch (error) { /* Storage can be unavailable in private browsing. */ }
     }
   }
 
@@ -21,7 +21,7 @@
   if (media && !hasForcedTheme) {
     var onSystemThemeChange = function (event) {
       var savedTheme = null;
-      try { savedTheme = localStorage.getItem('coffee-lovers-theme'); } catch (error) { /* Ignore storage errors. */ }
+      try { savedTheme = localStorage.getItem('theme'); } catch (error) { /* Ignore storage errors. */ }
       if (savedTheme !== 'dark' && savedTheme !== 'light') {
         setTheme(event.matches ? 'dark' : 'light', false);
       }
