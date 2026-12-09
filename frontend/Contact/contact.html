@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Coffee Lovers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../Cart/cart.css">
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+<div class="page">
+  <header class="nav wrap">
+    <a class="logo" href="../index.html" aria-label="Coffee Lovers home"><span>COFFEE</span><small>LOVERS</small></a>
+    <nav class="menu" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../index.html#services">Services</a><a href="../index.html#about">About us</a><a href="contact.html" aria-current="page">Contact us</a><a href="../index.html#areas">Location</a>
+    </nav>
+    <div class="nav-r">
+      <a id="account" class="acct" href="../Login/login.html">Login</a>
+      <button id="theme" aria-label="Toggle theme">☾</button>
+      <a class="cart-link" href="../Cart/cart.html" aria-label="Cart">Cart <span id="count">0</span></a>
+    </div>
+    <a class="shop-now" href="../Products/products.html">Shop Now</a>
+  </header>
+  <section class="banner">
+    <div class="label">We're here for you</div>
+    <h1>Let's Talk Coffee.</h1>
+    <p>Questions about your order, our beans, or just want to say hello? We'd love to hear from you.</p>
+  </section>
+  <main class="wrap contact-main">
+    <section class="intro">
+      <div class="label">CONTACT COFFEE LOVERS</div>
+      <h2>Every great conversation starts with a hello.</h2>
+      <p>Need help choosing your next roast or tracking an order? Get in touch.</p>
+    </section>
+    <div class="contact-grid">
+      <section class="details">
+        <article><h3>✉ Email us</h3><p>Questions and general enquiries</p><a href="mailto:hello@coffeelovers.com">hello@coffeelovers.com</a></article>
+        <article><h3>☎ Call us</h3><p>Customer support</p><a href="tel:+201000000000">+20 100 000 0000</a></article>
+        <article><h3>◷ Opening hours</h3><p>Saturday – Thursday</p><strong>9:00 AM – 6:00 PM</strong></article>
+        <aside class="coffee-note">Good coffee brings people together. We look forward to hearing from you.</aside>
+      </section>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="label">SEND A MESSAGE</div>
+        <h2>How can we help?</h2>
+        <p>Fill in the fields below.</p>
+        <label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required><small id="nameError"></small>
+        <label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required><small id="emailError"></small>
+        <label for="subject">Subject *</label>
+        <select id="subject" name="subject" required>
+          <option value="">Choose a subject</option><option>Order enquiry</option><option>Coffee and products</option><option>Shipping and delivery</option><option>Returns and refunds</option><option>Other</option>
+        </select>
+        <small id="subjectError"></small>
+        <label for="message">Your message *</label><textarea id="message" name="message" rows="5" required></textarea><small id="messageError"></small>
+        <button class="btn wide" type="submit">Send Message →</button>
+        <p id="formStatus" role="status" aria-live="polite"></p>
+        <p class="hint">Front-end demo: messages are not delivered to a server.</p>
+      </form>
+    </div>
+    <section class="faq">
+      <div><div class="label">A FEW QUICK ANSWERS</div><h2>Good to know.</h2></div>
+      <div>
+        <details><summary>When will my coffee order be shipped?</summary><p>Our coffee is roasted to order. Check the delivery estimate during checkout.</p></details>
+        <details><summary>Can you help me choose the right coffee?</summary><p>Tell us how you brew your coffee and which flavours you enjoy.</p></details>
+        <details><summary>What if there is a problem with my order?</summary><p>Contact us with your order details and a description of the issue.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="fg">
+      <a class="logo footer-logo" href="../index.html">COFFEE LOVERS</a>
+      <ul><li><h4>Pages</h4></li><li><a href="../index.html">Home</a></li><li><a href="../Products/products.html">Shop</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="../Login/login.html">Login or Register</a></li></ul>
+      <ul><li><h4>Support</h4></li><li>Delivery</li><li>Returns</li><li><a href="#contactForm">Contact</a></li></ul>
+      <ul><li><h4>Contact</h4></li><li>+20 100 000 0000</li><li>hello@coffeelovers.com</li></ul>
+    </div>
+    <div class="copy">© 2026 Coffee Lovers. All Rights Reserved.</div>
+  </footer>
+</div>
+<script src="contact.js"></script>
+</body>
+</html>
