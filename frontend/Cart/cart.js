@@ -3,6 +3,7 @@ var FREE_SHIP_AT = 40, SHIP_FEE = 4.99, EXPRESS_FEE = 9.99, COD_FEE = 3.00;
 
 /* State, saved in localStorage when the browser allows it */
 var state = {items: [], delivery: 'standard', pay: null, promo: null};
+var PRODUCTS = [];   /* loaded from GET /api/products when the page opens */
 /* The promo code is never saved, so it is gone every time the page opens */
 function save() {
   try {
@@ -18,9 +19,9 @@ function load() {
     var saved = JSON.parse(raw);
     if (!saved || !Array.isArray(saved.items)) return;
     state.items = saved.items.filter(function (it) {
-      return product(+it.id) && SIZES[+it.size] && GRINDS.indexOf(it.grind) !== -1 && isFinite(+it.qty) && +it.qty > 0;
+      return product(String(it.id)) && SIZES[+it.size] && GRINDS.indexOf(it.grind) !== -1 && isFinite(+it.qty) && +it.qty > 0;
     }).map(function (it) {
-      return {id: +it.id, size: +it.size, grind: it.grind, qty: Math.max(1, Math.min(20, Math.floor(+it.qty)))};
+      return {id: String(it.id), size: +it.size, grind: it.grind, qty: Math.max(1, Math.min(20, Math.floor(+it.qty)))};
     });
     state.delivery = saved.delivery === 'express' ? 'express' : 'standard';
     state.pay = saved.pay === 'card' || saved.pay === 'cod' ? saved.pay : null;
@@ -29,9 +30,8 @@ function load() {
 
 /* Helpers */
 function money(n) { return '$' + n.toFixed(2); }
-function product(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
+function product(id) { return PRODUCTS.filter(function (p) { return p._id === id; })[0]; }
 function unit(it) { return product(it.id).price * SIZES[it.size]; }
-function $(id) { return document.getElementById(id); }
 
 /* Render the list of cart items */
 function renderItems() {
@@ -46,9 +46,9 @@ function renderItems() {
       return '<option' + (g === it.grind ? ' selected' : '') + '>' + g + '</option>';
     }).join('');
     return '<article class="item" data-i="' + i + '">' +
-      '<img src="../Products/images/' + p.image + '" alt="' + p.name + ' coffee">' +
-      '<div class="info"><h3>' + p.name + '</h3><div class="origin">' + p.origin + '</div>' +
-      '<span class="roast">' + p.roast + '</span>' +
+      '<img src="../Products/images/' + API.esc(p.image) + '" alt="' + API.esc(p.name) + ' coffee" data-roast="' + API.esc(p.roast) + '">' +
+      '<div class="info"><h3>' + API.esc(p.name) + '</h3><div class="origin">' + API.esc(p.origin) + '</div>' +
+      '<span class="roast">' + API.esc(p.roast) + '</span>' +
       '<div class="opts"><label>Bag size<select data-k="size">' + sizeOpts + '</select></label>' +
       '<label>Grind<select data-k="grind">' + grindOpts + '</select></label></div></div>' +
       '<div class="side"><div class="price">' + money(line) + '<small>' + money(unit(it)) + ' each</small></div>' +
@@ -267,31 +267,51 @@ form.addEventListener('submit', function (e) {
   }
   if (!state.pay) { msg.textContent = 'Please choose how you would like to pay.'; msg.className = 'msg bad'; return; }
   msg.textContent = '';
-  var t = totals(), ref = 'CL' + Math.floor(100000 + Math.random() * 900000);
-  $('doneMsg').textContent = 'Thank you, ' + form.elements.name.value.trim().split(' ')[0] + '. Order ' + ref +
-    ' totals ' + money(t.total) + '. Your beans will be roasted fresh and sent to ' + form.elements.city.value.trim() + '.';
-  closeDrawer();
-  $('done').hidden = false;
-  state.items = []; state.promo = null; state.delivery = 'standard'; state.pay = null;
-  form.reset(); $('cardBox').hidden = true; $('promo').value = ''; $('promoMsg').textContent = '';
-  Object.keys(RULES).forEach(function (n) { showError(form.elements[n], ''); });
-  render();
+
+  /* Send the order to POST /api/orders. The server looks up the prices and works out the totals itself. */
+  var btn = form.querySelector('[type=submit]');
+  var order = {
+    customer: {
+      name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(), email: form.elements.email.value.trim(),
+      address: form.elements.address.value.trim(), city: form.elements.city.value.trim(), zip: form.elements.zip.value.trim(),
+      notes: form.elements.notes.value.trim()
+    },
+    items: state.items.map(function (it) { return {productId: it.id, size: it.size, grind: it.grind, qty: it.qty}; }),
+    delivery: state.delivery, payment: state.pay, promo: state.promo || undefined
+  };
+  btn.disabled = true; btn.textContent = 'Placing order…';
+  API.createOrder(order).then(function (saved) {
+    $('doneMsg').textContent = 'Thank you, ' + saved.customer.name.split(' ')[0] + '. Order ' + saved.reference +
+      ' totals ' + money(saved.total) + '. Your beans will be roasted fresh and sent to ' + saved.customer.city + '.';
+    closeDrawer();
+    $('done').hidden = false;
+    state.items = []; state.promo = null; state.delivery = 'standard'; state.pay = null;
+    form.reset(); $('cardBox').hidden = true; $('promo').value = ''; $('promoMsg').textContent = '';
+    Object.keys(RULES).forEach(function (n) { showError(form.elements[n], ''); });
+    render();
+  }).catch(function (err) {
+    // 400 = a field was rejected, 404/409 = a product was removed or is out of stock
+    msg.textContent = API.errorText(err); msg.className = 'msg bad';
+  }).then(function () {
+    btn.disabled = false; btn.textContent = 'Confirm Order';
+  });
 });
 
 /* Suggestions: only roasts that are not in the cart yet, rebuilt on every cart update */
 function renderSuggest() {
   var inCart = state.items.map(function (it) { return it.id; });
-  var left = PRODUCTS.filter(function (p) { return inCart.indexOf(p.id) === -1; });
+  var left = PRODUCTS.filter(function (p) { return inCart.indexOf(p._id) === -1; });
   $('more').hidden = left.length === 0;
   $('suggest').innerHTML = left.map(function (p) {
-    return '<div class="pick"><img src="../Products/images/' + p.image + '" alt="' + p.name + ' coffee"><h3>' + p.name + '</h3>' +
-      '<p>' + p.roast + ' · from ' + money(p.price) + '</p><button class="btn" data-add="' + p.id + '">Add to cart</button></div>';
+    var E = API.esc;
+    return '<div class="pick"><img src="../Products/images/' + E(p.image) + '" alt="' + E(p.name) + ' coffee" data-roast="' + E(p.roast) + '"><h3>' + E(p.name) + '</h3>' +
+      '<p>' + E(p.roast) + ' · from ' + money(p.price) + '</p><button class="btn" data-add="' + E(p._id) + '"' + (p.inStock === false ? ' disabled>Out of stock' : '>Add to cart') + '</button></div>';
   }).join('');
 }
 $('suggest').addEventListener('click', function (e) {
   var b = e.target.closest('button[data-add]');
   if (!b) return;
-  var id = +b.dataset.add;
+  var id = b.dataset.add;
   var found = state.items.filter(function (it) { return it.id === id && it.size === 250 && it.grind === 'Whole beans'; })[0];
   if (found) found.qty = Math.min(20, found.qty + 1);
   else state.items.push({id: id, size: 250, grind: 'Whole beans', qty: 1});
@@ -315,11 +335,24 @@ themeBtn.addEventListener('click', function () { setTheme(root.dataset.theme ===
 var who = getUser();
 if (who && who.name) { $('account').textContent = who.name.split(' ')[0]; }
 
-/* Start up */
-load();
-state.pay = null;
-form.elements.delivery.value = state.delivery || 'standard';
-state.promo = null;
-$('promo').value = '';
-render();
-if (getUser() && new URLSearchParams(location.search).get('checkout') === '1' && state.items.length) openDrawer();
+/* Start up: get the products from the API first, then restore the cart (it only stores product ids) */
+function start() {
+  load();
+  state.pay = null;
+  form.elements.delivery.value = state.delivery || 'standard';
+  state.promo = null;
+  $('promo').value = '';
+  render();
+  if (getUser() && new URLSearchParams(location.search).get('checkout') === '1' && state.items.length) openDrawer();
+}
+function boot() {
+  $('empty').hidden = true;
+  $('items').innerHTML = '<p class="msg">Loading your cart…</p>';
+  $('checkout').disabled = true;
+  API.getProducts().then(function (list) { PRODUCTS = list; start(); })
+    .catch(function (err) {
+      $('items').innerHTML = '<p class="msg bad">' + API.esc(API.errorText(err)) + ' <button class="btn" type="button" id="retry">Try again</button></p>';
+    });
+}
+$('items').addEventListener('click', function (e) { if (e.target.id === 'retry') boot(); });
+boot();

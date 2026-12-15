@@ -28,7 +28,9 @@
     })();
   </script>
   <script src="js/icons.js" defer></script>
+  <script src="js/api.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
   <div class="page" id="page">
@@ -74,24 +76,7 @@
       </section>
 
       <!-- 2b. COFFEE ORIGIN CARDS -->
-      <section class="sec sec--cards cards" id="cards" aria-label="Explore coffee origins">
-        <a class="card a" style="--x:75px;--ov:var(--ov-card-1)" href="Products/products.html" aria-label="Explore Brazil coffee">
-          <img src="images/brazil-santos.jpg" alt="Coffee served at a bright Brazilian café" width="254" height="373">
-          <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Brazil</span>
-        </a>
-        <a class="card a" style="--x:367px;--ov:var(--ov-card-2)" href="Products/products.html" aria-label="Explore Colombia coffee">
-          <img src="images/colombia-huila.jpg" alt="Three freshly prepared coffees, including cappuccino" width="254" height="373">
-          <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Colombia</span>
-        </a>
-        <a class="card a" style="--x:659px;--ov:var(--ov-card-3)" href="Products/products.html" aria-label="Explore Ethiopia coffee">
-          <img src="images/ethiopia-yirgacheffe.jpg" alt="A bag of Ethiopian Yirgacheffe coffee beans" width="254" height="373">
-          <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Ethiopia</span>
-        </a>
-        <a class="card a" style="--x:951px;--ov:var(--ov-card-4)" href="Products/products.html" aria-label="Explore Sumatra coffee">
-          <img src="images/sumatra-mandheling.jpg" alt="Coffee beans being roasted in a drum roaster" width="254" height="373">
-          <span class="card__shade" aria-hidden="true"></span><span class="card__caption hd">Sumatra</span>
-        </a>
-      </section>
+      <section class="sec sec--cards cards" id="cards" aria-label="Explore coffee origins"><!-- cards are loaded from /api/products by js/home.js --></section>
 
       <!-- 3. SERVICES. The third row is shown in Light Mode, as in the Figma reference. -->
       <section class="sec sec--services services" id="services" aria-labelledby="services-title">
