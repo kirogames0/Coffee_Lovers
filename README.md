@@ -19,7 +19,7 @@ The project was developed collaboratively by a team of six members. Each member 
 | No. | Full Name | Student ID | Main Contributions |
 |---|---|---|---|
 | 1 | Youssef Ehab Mohamed Abdelghany | 2403244266 | Frontend-Backend Integration using Fetch API and Frontend Integration. |
-| 2 | Retag Ashraf Abdelhamid Maghraby | 2403247504 | Backend Setup, Express Server, MongoDB Connection, and Cart Frontend. |
+| 2 | Retaj Ashraf Abdel Hamied Maghraby | 2403247504 | Backend Setup, Express Server, MongoDB Connection, and Cart Frontend. |
 | 3 | Kirolos Magdy Fakhry | 2403247848 | Second MongoDB Collection, PUT and DELETE API Routes, Error Handling, and Products Frontend. |
 | 4 | Haneen Abdo Masoud Abdo | 2403254390 | MongoDB Models, Seed.js, Sample Data, and About Me Frontend Page. |
 | 5 | Ahmed Yasser Ragab Hamida Abdelhamid | 2403251247 | GET and POST API Routes and Landing Page Frontend. |
