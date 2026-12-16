@@ -56,6 +56,9 @@ var API = (function () {
     deleteProduct: function (id) { return request('DELETE', '/api/products/' + encodeURIComponent(id)); },
     /* Orders (second collection) */
     getOrders: function () { return request('GET', '/api/orders'); },
-    createOrder: function (data) { return request('POST', '/api/orders', data); }
+    createOrder: function (data) { return request('POST', '/api/orders', data); },
+    /* Accounts */
+    register: function (data) { return request('POST', '/api/users/register', data); },
+    login: function (data) { return request('POST', '/api/users/login', data); }
   };
 })();
