@@ -17,6 +17,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/products', require('./routes/products'));                  // GET, POST (Task 3)
 app.use('/api/products', require('./routes/products.update-delete'));    // PUT, DELETE (Task 4)
 app.use('/api/orders', require('./routes/orders'));                      // second collection (Task 4)
+app.use('/api/users', require('./routes/users'));                        // register and login
 
 app.use('/api', notFound);   // unknown API route -> JSON 404 (static files are handled above)
 app.use(errorHandler);       // must be last
