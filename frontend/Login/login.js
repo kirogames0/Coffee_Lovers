@@ -29,27 +29,12 @@ try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
 setTheme(savedTheme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 themeBtn.addEventListener('click', function () { setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'); });
 
-/* ---------- DEMO BACKEND (replace with your server) ---------- */
-function getUsers() {
-  try { return JSON.parse(localStorage.getItem('coffeeUsers')) || []; } catch (e) { return []; }
-}
-function saveUsers(list) { try { localStorage.setItem('coffeeUsers', JSON.stringify(list)); } catch (e) {} }
+/* ---------- Signed-in user (accounts themselves live in MongoDB, see /api/users) ---------- */
 function getUser() {
   try { var u = JSON.parse(localStorage.getItem('coffeeUser')); return u && u.name ? u : null; } catch (e) { return null; }
 }
 function setUser(u) { try { localStorage.setItem('coffeeUser', JSON.stringify(u)); } catch (e) {} }
 function clearUser() { try { localStorage.removeItem('coffeeUser'); } catch (e) {} }
-
-function hash(pw, salt) {
-  var text = salt + pw;
-  if (window.crypto && crypto.subtle && window.TextEncoder) {
-    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
-      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-    });
-  }
-  return Promise.resolve(btoa(unescape(encodeURIComponent(text))));
-}
-function makeSalt() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
 
 /* ---------- Validation helpers ---------- */
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -148,20 +133,15 @@ forms.register.addEventListener('submit', function (e) {
   if (!ok) { var bad = f.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
 
   var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
-  var users = getUsers();
-  if (users.some(function (u) { return u.email === email; })) {
-    btn.disabled = false;
-    setErr('rEmail', 'rEmailErr', 'An account with this email already exists. Try logging in.');
-    $('rEmail').focus(); return;
-  }
-  var salt = makeSalt();
-  hash(pw, salt).then(function (h) {
-    users.push({name: name, email: email, salt: salt, hash: h});
-    saveUsers(users);
-    setUser({name: name, email: email});
-    toast('Welcome, ' + name.split(' ')[0] + '! Your account is ready.');
-    $('account').textContent = name.split(' ')[0];
+  API.register({name: name, email: email, password: pw}).then(function (u) {
+    setUser({name: u.name, email: u.email});
+    toast('Welcome, ' + u.name.split(' ')[0] + '! Your account is ready.');
+    $('account').textContent = u.name.split(' ')[0];
     goNext();
+  }).catch(function (err) {
+    btn.disabled = false;
+    if (err.status === 409) { setErr('rEmail', 'rEmailErr', 'An account with this email already exists. Try logging in.'); $('rEmail').focus(); }
+    else $('termsErr').textContent = API.errorText(err);
   });
 });
 
@@ -177,24 +157,20 @@ forms.login.addEventListener('submit', function (e) {
   if (!ok) { var bad = f.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
 
   var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
-  var user = getUsers().filter(function (u) { return u.email === email; })[0];
-  var fail = function () {
-    btn.disabled = false;
-    $('lFormErr').textContent = 'Email or password is incorrect.';
-  };
-  if (!user) return fail();
-  hash(pw, user.salt).then(function (h) {
-    if (h !== user.hash) return fail();
-    setUser({name: user.name, email: user.email});
-    toast('Welcome back, ' + user.name.split(' ')[0] + '!');
-    $('account').textContent = user.name.split(' ')[0];
+  API.login({email: email, password: pw}).then(function (u) {
+    setUser({name: u.name, email: u.email});
+    toast('Welcome back, ' + u.name.split(' ')[0] + '!');
+    $('account').textContent = u.name.split(' ')[0];
     goNext();
+  }).catch(function (err) {
+    btn.disabled = false;
+    $('lFormErr').textContent = err.status === 401 ? 'Email or password is incorrect.' : API.errorText(err);
   });
 });
 
 $('forgot').addEventListener('click', function (e) {
   e.preventDefault();
-  toast('Password reset needs a server. Connect it to your backend.');
+  toast('Password reset is not available yet.');
 });
 
 /* ---------- Already signed in? ---------- */
