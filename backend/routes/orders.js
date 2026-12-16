@@ -27,6 +27,7 @@ router.get('/:id', validateId, async (req, res) => {
 // POST /api/orders   body: { customer, items:[{productId,size,grind,qty}], delivery, payment, promo }
 // Prices are read from the database, never trusted from the browser.
 router.post('/', async (req, res) => {
+  if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) throw new HttpError(400, 'Request body must be a JSON object');
   const { customer, items, delivery = 'standard', payment, promo } = req.body;
   if (!Array.isArray(items) || !items.length) throw new HttpError(400, 'An order needs at least one item');
   if (promo && !PROMOS[String(promo).toUpperCase()]) throw new HttpError(400, 'That promo code is not valid');
@@ -58,7 +59,7 @@ router.post('/', async (req, res) => {
 router.put('/:id', validateId, async (req, res) => {
   const order = await Order.findById(req.params.id);
   if (!order) throw new HttpError(404, 'Order not found');
-  const { status, customer } = req.body;
+  const { status, customer } = req.body || {};
   if (status === undefined && !customer) throw new HttpError(400, 'Send a status and/or customer details to update');
 
   if (customer) {

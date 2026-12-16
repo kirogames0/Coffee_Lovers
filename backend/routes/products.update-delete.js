@@ -10,7 +10,8 @@ const EDITABLE = ['name', 'origin', 'roast', 'level', 'price', 'image', 'tag', '
 // PUT /api/products/:id  (only the fields you send are changed)
 router.put('/:id', validateId, async (req, res) => {
   const changes = {};
-  for (const key of EDITABLE) if (key in req.body) changes[key] = req.body[key];
+  const body = req.body || {};
+  for (const key of EDITABLE) if (key in body) changes[key] = body[key];
   if (!Object.keys(changes).length) throw new HttpError(400, `Send at least one of: ${EDITABLE.join(', ')}`);
 
   const product = await Product.findByIdAndUpdate(req.params.id, changes, { returnDocument: 'after', runValidators: true });
