@@ -18,8 +18,10 @@ test('Member 2: sample data and schema validation', () => {
 });
 
 test('Member 2: seed persists all products in an isolated MongoDB database', async () => {
-  const uri = process.env.MONGO_TEST_URI || 'mongodb://127.0.0.1:27017';
-  const dbName = 'coffee_lovers_test_' + randomUUID().replace(/-/g, '');
+  // const uri = process.env.MONGO_TEST_URI || 'mongodb://127.0.0.1:27017';
+  const uri = process.env.MONGO_TEST_URI || process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
+  //const dbName = 'coffee_lovers_test_' + randomUUID().replace(/-/g, '');
+  const dbName = 'cl_test_' + randomUUID().replace(/-/g, '').slice(0, 16);
   const parsed = new URL(uri);
   parsed.pathname = '/' + dbName;
   const testUri = parsed.toString();
