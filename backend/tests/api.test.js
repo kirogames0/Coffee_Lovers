@@ -17,8 +17,10 @@ const api = async (method, url, body) => {
 before(async () => {
   server = app.listen(0);
   base = 'http://127.0.0.1:' + server.address().port;
-  const uri = new URL(process.env.MONGO_TEST_URI || 'mongodb://127.0.0.1:27017');
-  dbName = 'coffee_lovers_api_test_' + randomUUID().replace(/-/g, '');
+  //const uri = new URL(process.env.MONGO_TEST_URI || 'mongodb://127.0.0.1:27017');
+  const uri = new URL(process.env.MONGO_TEST_URI || process.env.MONGO_URI || 'mongodb://127.0.0.1:27017');
+ // dbName = 'coffee_lovers_api_test_' + randomUUID().replace(/-/g, '');
+ dbName = 'api_' + randomUUID().replace(/-/g, '');
   uri.pathname = '/' + dbName;
   try { await mongoose.connect(uri.toString(), { serverSelectionTimeoutMS: 3000 }); dbReady = true; } catch (e) {}
   if (dbReady) await Product.insertMany(products);
