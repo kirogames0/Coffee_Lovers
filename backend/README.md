@@ -237,21 +237,21 @@ Screenshots of the main application pages in both Light Mode and Dark Mode.
 
 **Light Mode**
 
-![Home Page - Light Mode](docs/screenshots/home-light.png)
+![Home Page - Light Mode](docs/screenshots/home-light.jpeg)
 
 **Dark Mode**
 
-![Home Page - Dark Mode](docs/screenshots/home-dark.png)
+![Home Page - Dark Mode](docs/screenshots/home-dark.jpeg)
 
 ### 2. Products Page
 
 **Light Mode**
 
-![Products Page - Light Mode](docs/screenshots/products-light.png)
+![Products Page - Light Mode](docs/screenshots/products-light.jpeg)
 
 **Dark Mode**
 
-![Products Page - Dark Mode](docs/screenshots/products-dark.png)
+![Products Page - Dark Mode](docs/screenshots/products-dark.jpeg)
 
 ### 3. Management Page
 
